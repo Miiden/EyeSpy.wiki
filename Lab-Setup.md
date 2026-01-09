@@ -34,9 +34,10 @@ Again, this went on the desktop
 C:\Users\cctv\Desktop\MediaMTX
 ```
 
+## Wireshark
+In this instance we will only be using the `rstp` filter to see all of the packets if required.
+Install using the default settings.
 
-
-I placed everything on the desktop as is reflected in the `MiiStream.ps1` file
 
 
 
