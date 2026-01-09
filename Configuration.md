@@ -56,6 +56,8 @@ Specify a known RTSP path manually:
 EyeSpy -AuthAttack 192.168.1.100:554 -Path 'live.sdp'
 ```
 
+When specifying a `-Path` ensure that there is no leading `/`
+
 ### `-Common`
 
 Restricts enumeration to a built-in list of common main channel RTSP paths, reducing scan noise.
