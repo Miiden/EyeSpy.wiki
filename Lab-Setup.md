@@ -1,7 +1,7 @@
 # Pre-Requisites
 
 Windows 10/11 Eval Virtual Machine
-At least 2 MP4 file to test the streams
+At least 2 MP4 file to test the streams (Try for a minimum length of 30mins)
 
 # Required Software
 
@@ -75,14 +75,41 @@ rtsp://<ip>:554/
 > Ensure the trailing `/` is included.
 
 ## Camera 2
-Install and set up MediaMTX 
-Yaml File
-64: user: service
-66: pass: service
-167: rtspAddress: :8554
-189: rtspAuthMethods: [digest]
+
+Download the latest release of MediaMTX from the GitHub Releases page, ensuring to select the windows zip file.
+Extract the contents into a new folder on the Virtual machine, i used the desktop.
+
+Ensure ffmpeg is intalled as previously directed, and that the exe is located in:
+
+```
+C:\ffmpeg\bin\ffmpeg.exe
+```
+
+Copy `MiiStream.ps1` to the same folder and open it in your chosen editor, I used notepad++ for this.
+On line 26, ensure that it points to the location of your mediamtx.exe binary, mine is as follows:
+
+```
+C:\Users\cctv\Desktop\MediaMTX\mediamtx.exe
+```
+On lines 30 and 32 we will find the connection settings these are the lines that need to match the `mediamtx.yml`
+
+```powershell
+			start-process powershell -ArgumentList "-noexit -command ""C:\ffmpeg\bin\ffmpeg.exe -re -stream_loop -1 -i ""C:\CCTV-Stream\videostream.mp4"" -c copy -f rtsp ""rtsp://${Creds}@localhost:8554/$Path"""""	
+		} else {
+			start-process powershell -ArgumentList "-noexit -command ""C:\ffmpeg\bin\ffmpeg.exe -re -stream_loop -1 -i ""C:\CCTV-Stream\videostream.mp4"" -c copy -f rtsp ""rtsp://${Creds}@localhost:8554/"""""	
+			}
+```
+Ensure that the ffmpeg binary location is correct on these lines, and that a MP4 file that is different from the first camera is targeted.
+The port here can also be changed but it will need to be reflected in the `mediamtx.yml` also. for now we are leaving it at `8554`
+
+There is a copy of the `mediamtx.yml` file i used in `Lab/mediamtx.yml`
+
+Open your local copy of `mediamtx.yml` and check the following lines for the main configuration:
+* Line 64: "user: service"
+* Line 66: "pass: service"
+* Line 167: "rtspAddress: :8554"
+* Line 189: "rtspAuthMethods: [digest]"
+
+> Line numbers here reflect the lines found in `Lab/mediamtx.yml` yours may differ.
 
 
-MP4 for streaming
-PS1 script for easy running
-Install Wireshark for Packet analysis
