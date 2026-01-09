@@ -1,7 +1,7 @@
 # Pre-Requisites
 
 * Windows 10/11 Eval Virtual Machine
-* At least 2 MP4 file to test the streams (Try for a minimum length of 30mins)
+* At least 2 MP4 file to test the streams (Try for a minimum length of 30mins - just duplicate 1 file)
 
 # Required Software
 
@@ -96,6 +96,8 @@ Open your local copy of `mediamtx.yml` and check the following lines for the mai
 
 > Line numbers here reflect the lines found in `Lab/mediamtx.yml` yours may differ.
 
+## MiiStream Setup
+
 Copy `MiiStream.ps1` to the same folder and open it in your chosen editor, I used notepad++ for this.
 On line 26, ensure that it points to the location of your mediamtx.exe binary, mine is as follows:
 
@@ -113,7 +115,65 @@ On lines 30 and 32 we will find the connection settings these are the lines that
 Ensure that the ffmpeg binary location is correct on these lines, and that a MP4 file that is different from the first camera is targeted.
 The port here can also be changed but it will need to be reflected in the `mediamtx.yml` also. for now we are leaving it at `8554`
 
+### Running MiiStream.ps1
 
-## MiiStream Setup
+Run Powershell as an Administrator
+Bypass script filtering policy:
+```powershell
+powershell -ep bypass
+```
+Change to the mediamtx directory:
+```powershell
+cd C:\Users\cctv\Desktop\MediaMTX
+```
+Import MiiStream:
+```powershell
+. .\MiiStream.ps1
+```
+
+From here we can run the second camera, when executing MiiStream you will need to specify the Username and Password you have set in the `mediamtx.yml` file in my case `service:service`
+
+```powershell
+MiiStream -User "service" -Pass "service" -Path "1"
+```
+Notice there is no leading `/` in the `-Path`.
+
+I recommend using a path that already exists in EyeSpy for testing, or if using a custom path, make sure to specify it when running EyeSpy with the `-Path` switch.
+
+[[https://github.com/Miiden/EyeSpy/blob/main/Images/miistream.png|alt=miistream]]
+
+From here, you should test the settings with VLC from your host machine again, use the following to test our settings:
+
+```
+rtsp://service:service@<ip>:8554/1
+```
+# Extending the lab
+
+With these 2 cameras set up, one with no auth and one with digest auth it is a good idea to expand this further and have another camera with basic auth, and another machine on a different IP address.
+
+To do this smoothly, i used the Linked bases feature in VirutalBox to spin up a second machine at this exact point in the setup.
+When the second machine is running edit the `mediamtx.yml` file as we did before but change the credentials to be different from the first machine, and change the authentication type to basic.
+
+When running MiiStream on this second device, ensure your credentials match the changes made to `mediamtx.yml` and use a different path for testing.
+
+This should allow you to test other areas of the tool such as:
+* IP Ranges
+* Multiple Auth Types
+* Alternating Paths
+* Multiple Successes
+* Forced Failures for testing
+
+This should leave you with 4 potential streams, 2 with no authentication, One with basic authentication, and one with digest authentication.
+
+# Troubleshooting 
+
+## EyeSpy is running slowly / not connecting
+The VM's can act weird at time, Close the MediaMTX and ffmpeg PowerShell windows, and run the MiiStream command again to restart the server.
+
+## I am getting `401 Unauthorized` on the fmmpeg PowerShell Window
+Check the credentials in the `mediamtx.yml` file and make sure you typed them correctly in the MiiStream command.
+
+
+ 
 
 
