@@ -69,6 +69,16 @@ EyeSpy may be waiting for network timeouts on unresponsive hosts.
 ```
 * Let the scan complete — this is expected behavior in large networks
 
+## ❓ Known Path is not found
+### Explanation
+When specifying a know path EyeSpy may not think this is valid.
+
+### Solutions
+When specifying a `-Path` ensure that there is no leading `/`
+
+```powershell
+-Path 'test/path/here'
+```
 ---
 
 # FAQ
