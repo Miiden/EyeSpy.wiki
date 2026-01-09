@@ -1,7 +1,7 @@
 # Pre-Requisites
 
 Windows 10/11 Eval Virtual Machine
-An MP4 file to test the stream
+At least 2 MP4 file to test the streams
 
 # Required Software
 
@@ -50,13 +50,31 @@ In this instance we will only be using the `rstp` filter to see all of the packe
 Install using the default settings.
 
 # Setup
+
 ## Camera 1
+
 The first RTSP stream on this lab will be on the default port of **554**, with **no authentication**.
 
+Run the `IpCameraEmulatorStd.exe` binary and press `Add` to start creating the first stream.
 
 [[https://github.com/Miiden/EyeSpy/blob/main/Images/CamEmu-settings.png|alt=CamEmuSettings]]
 
+1. Name the Channel (Whatever you want)
+2. Select your first MP4 video file
+3. Use RTSP Port 554
+4. Ensure Stream is set to `Enabled`
+5. Add
 
+Once this is added, select the stream and press `start`
+This will start streaming the MP4 file on port 554 with no authentication, you can test the stream from your host machine in VLC.
+From VLC on your host machine open the media menu and connect to a network stream using the following:
+
+```
+rtsp://<ip>:554/
+```
+> Ensure the trailing `/` is included.
+
+## Camera 2
 Install and set up MediaMTX 
 Yaml File
 64: user: service
