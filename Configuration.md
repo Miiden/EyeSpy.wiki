@@ -5,6 +5,14 @@
 This page documents the configurable options and runtime behavior of EyeSpy. 
 EyeSpy does not rely on external config files by default. All configuration is passed as parameters when running the script, allowing you to adapt the tool for different network sizes, targets, and testing scenarios.
 
+## 🧠 Scan Modes Summary
+
+Mode | Description
+-- | --
+-Search | Port scan only
+-NoAuth | Detect RTSP without authentication
+-Auto | Full scan + enumeration
+-AuthAttack | Credential testing
 
 ## ⏱ Timeout Settings
 
@@ -105,12 +113,10 @@ EyeSpy -Auto 192.168.1.50 -Password 'service'
 
 Helpful to reduce spraying with partially known credentials.
 
+### 🧩 The Help
 
-## 🧠 Scan Modes Summary
+As always there is a handy inline help
 
-Mode | Description
--- | --
--Search | Port scan only
--NoAuth | Detect RTSP without authentication
--Auto | Full scan + enumeration
--AuthAttack | Credential testing
+```powershell
+EyeSpy -Help (-h)
+```
