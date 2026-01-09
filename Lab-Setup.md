@@ -83,7 +83,7 @@ Ensure ffmpeg is intalled as previously directed, and that the exe is located in
 C:\ffmpeg\bin\ffmpeg.exe
 ```
 
-## MediaMTX Setup
+### MediaMTX Setup
 
 Extract the contents into a new folder on the Virtual machine, i used the desktop.
 There is a copy of the `mediamtx.yml` file I used in `Lab/mediamtx.yml`
@@ -96,7 +96,7 @@ Open your local copy of `mediamtx.yml` and check the following lines for the mai
 
 > Line numbers here reflect the lines found in `Lab/mediamtx.yml` yours may differ.
 
-## MiiStream Setup
+### MiiStream Setup
 
 Copy `MiiStream.ps1` to the same folder and open it in your chosen editor, I used notepad++ for this.
 On line 26, ensure that it points to the location of your mediamtx.exe binary, mine is as follows:
