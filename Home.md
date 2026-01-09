@@ -25,9 +25,9 @@ without needing external tools or Linux-based environments.
 
 ## 🔗 Repository Structure
 
-/EyeSpy.ps1 — Main PowerShell script
-/LICENSE.md — Licensing information
-/README.md — Overview and quick start instructions
+* /EyeSpy.ps1 — Main PowerShell script
+* /LICENSE.md — Licensing information
+* /README.md — Overview and quick start instructions
 
 ## Disclaimer
 
